@@ -3,7 +3,7 @@
 #include <stdbool.h>
 
 #include "tapp_api.h"
-#include "clap/clap.h"
+#include "../../clap/clap.h"
 
 #define PI 3.14159265358979323846
 

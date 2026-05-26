@@ -371,28 +371,28 @@ static bool my_deinit(os_app_t* app) {
 // UI
 //----------------------------------------------------------------------
 static void draw_btn_status(gfx_t* gfx, int x, int y, int w, int h, const char* label, bool active) {
-    ui_draw_color(gfx, 1);
+    gfx_set_color(gfx, 1);
     if (active) {
-        ui_draw_rect_fill_r(gfx, x, y, w, h, 2);
+        gfx_draw_rect_fill_r(gfx, x, y, w, h, 2);
     } else {
-        ui_draw_rect_r(gfx, x, y, w, h, 2);
+        gfx_draw_rect_r(gfx, x, y, w, h, 2);
     }
-    ui_draw_color(gfx, active ? 0 : 1);
+    gfx_set_color(gfx, active ? 0 : 1);
     
     // Center text (Approximate for fixed width font)
     int text_w = strlen(label) * 8;
     int text_x = x + (w - text_w) / 2;
     int text_y = y + (h - 8) / 2;
     
-    ui_draw_str(gfx, text_x, text_y, label);
+    gfx_draw_str(gfx, text_x, text_y, label);
 }
 
 static void my_redraw(gfx_t* gfx, const os_app_t* app) {
     my_model_t* m = os_app_get_model(app);
 
-    ui_draw_color(gfx, 0);
-    ui_draw_rect_fill(gfx, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
-    ui_draw_color(gfx, 1);
+    gfx_set_color(gfx, 0);
+    gfx_draw_rect_fill(gfx, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+    gfx_set_color(gfx, 1);
 
     // Status Buttons
     draw_btn_status(gfx, 10, 5, 75, 20, "Fine", m->btn1_pressed);
@@ -400,8 +400,8 @@ static void my_redraw(gfx_t* gfx, const os_app_t* app) {
     draw_btn_status(gfx, 255, 5, 65, 20, "<", false);
     draw_btn_status(gfx, 325, 5, 65, 20, ">", false);
     
-    ui_draw_color(gfx, 1);
-    ui_draw_line(gfx, 10, 30, SCREEN_WIDTH-10, 30);
+    gfx_set_color(gfx, 1);
+    gfx_draw_line(gfx, 10, 30, SCREEN_WIDTH-10, 30);
     int y = 40;
     int line_h = 20;
 
@@ -421,15 +421,15 @@ static void my_redraw(gfx_t* gfx, const os_app_t* app) {
         const char* val = m->params[i].display_text;
         
         if (i == m->selected_param) {
-            ui_draw_color(gfx, 1);
-            ui_draw_rect_fill_r(gfx, 10, y-5, SCREEN_WIDTH-20, line_h, 2);
-            ui_draw_color(gfx, 0);
-            ui_draw_str(gfx, 20, y, name);
-            ui_draw_str(gfx, 200, y, val);
+            gfx_set_color(gfx, 1);
+            gfx_draw_rect_fill_r(gfx, 10, y-5, SCREEN_WIDTH-20, line_h, 2);
+            gfx_set_color(gfx, 0);
+            gfx_draw_str(gfx, 20, y, name);
+            gfx_draw_str(gfx, 200, y, val);
         } else {
-            ui_draw_color(gfx, 1);
-            ui_draw_str(gfx, 20, y, name);
-            ui_draw_str(gfx, 200, y, val);
+            gfx_set_color(gfx, 1);
+            gfx_draw_str(gfx, 20, y, name);
+            gfx_draw_str(gfx, 200, y, val);
         }
         y += line_h;
     }
@@ -588,6 +588,6 @@ static os_app_t my_app = {
 };
 
 os_app_t* tapp_get_descriptor(void) {
-    ext_app_data_init(&my_data, sizeof(my_model_t), my_init, my_deinit);
+    os_app_data_init(&my_data, sizeof(my_model_t), my_init, my_deinit);
     return &my_app;
 }
