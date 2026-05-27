@@ -24,36 +24,13 @@ It is a simple synthesizer featuring:
 
 ## Building
 
-### 1. CLAP Plugin (Standalone)
-
-You can build the signal generator as a CLAP plugin.
-CLAP is supported by Reaper, Bitwig, and [other DAWs](https://cleveraudio.org/hosts-and-plug-ins/).
-
 ```bash
-# Build the plugin
-make plugin
-
-# Install the plugin (defaults to ~/Library/Audio/Plug-Ins/CLAP on macOS)
-make plugin-install
+./sdk/tapp-build app.c examples/clap_signal_generator/plugin.c tapp_clap_host.tapp
 ```
 
-Alternatively, you can build it manually using cmake:
+Then connect tape! to your computer and go to `settings` > `system` > `usb disk`. Create folder `apps` on the SD card and copy `tapp_clap_host.tapp` to the `apps` folder.
 
-```bash
-cd examples/clap_signal_generator
-mkdir build && cd build
-cmake ..
-make
-```
-
-### 2. Native Emulator (Testing on PC/Mac)
-
-Build the host app for the native TAPP emulator using the provided Makefile.
-
-```bash
-# CLAP_HEADER_ROOT and TAPP_SDK_DIR are MANDATORY
-CLAP_HEADER_ROOT=path/to/clap/include TAPP_SDK_DIR=path/to/tapp/sdk make run
-```
+CLAP headers are vendored under `clap/`.
 
 **Controls:**
 - **Encoder**: Adjust Parameter Value.
@@ -68,18 +45,9 @@ CLAP_HEADER_ROOT=path/to/clap/include TAPP_SDK_DIR=path/to/tapp/sdk make run
 - **Hidden**: Automatically filtered from list.
 - **ReadOnly**: Visible but locked.
 
-### 3. For `tape!` (Hardware Target)
-
-To build the relocatable `.tapp` binary for the hardware, use the `tapp-build` tool from the SDK root.
-
-```bash
-EXTRA_CFLAGS="-Ipath/to/clap/include" ./tapp-build tapp_clap_host/app.c tapp_clap_host/examples/clap_signal_generator/plugin.c tapp_host.tapp
-```
-
-Then connect tape! to your computer and go to `settings` > `system` > `usb disk`. Create folder `apps` on the SD card and copy `tapp_host.tapp` to the `apps` folder.
-
 ## Project Structure
 
 - `app.c`: Main host application logic (UI, Input, Audio Engine).
-- `examples/`: Contains sample plugins.
-- `Makefile`: Native build configuration.
+- `clap/`: Vendored CLAP API headers (from free-audio/clap).
+- `examples/clap_signal_generator/plugin.c`: Sample synth plugin compiled into the .tapp.
+- `sdk/`: TAPP SDK (submodule).
